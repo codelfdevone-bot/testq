@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Text Tools - Free Online Word Counter & Text Formatter</title>
+    <meta name="description" content="Free online text tools. Count words and characters, convert text to uppercase or lowercase, and remove extra spaces instantly.">
+    <meta name="keywords" content="text tools, word counter, character counter, uppercase converter, lowercase converter, remove extra spaces">
+    
+    <!-- SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233182ce'/%3E%3Cpath d='M30 30h40v12H56v28H44V42H30V30z' fill='white'/%3E%3Ccircle cx='70' cy='70' r='10' fill='%2363b3ed'/%3E%3C/svg%3E">
+
+    <style>
+        /* === CSS STYLES === */
+        
+        /* Default Light Theme Variables */
+        :root {
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --primary-blue: #3182ce;
+            --primary-hover: #2b6cb0;
+            --danger: #e53e3e;
+            --danger-hover: #c53030;
+            --border-color: #e2e8f0;
+            --focus-ring: rgba(49, 130, 206, 0.25);
+            --stat-bg: #ebf8ff;
+            --stat-border: #bee3f8;
+            --btn-text: #ffffff;
+            
+            /* UI Enhancement variables */
+            --header-bg: #ffffff;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --badge-bg: #c6f6d5;
+            --badge-text: #22543d;
+            --footer-bg: #edf2f7;
+            --button-secondary: #edf2f7;
+            --button-secondary-hover: #e2e8f0;
+            --button-secondary-text: #4a5568;
+        }
+
+        /* Dark Theme Variables */
+        body.dark-theme {
+            --bg-color: #1a202c;
+            --card-bg: #2d3748;
+            --text-main: #f7fafc;
+            --text-muted: #a0aec0;
+            --primary-blue: #4299e1;
+            --primary-hover: #3182ce;
+            --border-color: #4a5568;
+            --stat-bg: #2b3544;
+            --stat-border: #4a5568;
+            
+            /* UI Enhancement variables */
+            --header-bg: #2d3748;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            --card-shadow-hover: 0 10px 20px -3px rgba(0, 0, 0, 0.3);
+            --badge-bg: rgba(72, 187, 120, 0.2);
+            --badge-text: #68d391;
+            --footer-bg: #11141c;
+            --button-secondary: #4a5568;
+            --button-secondary-hover: #718096;
+            --button-secondary-text: #f7fafc;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.5;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Responsive Global Navigation Bar */
+        .site-header {
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-group:hover .logo-icon {
+            transform: rotate(-5deg) scale(1.05);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            letter-spacing: -0.025em;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-link.active {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .btn-theme {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-theme:hover {
+            background-color: var(--border-color);
+            transform: translateY(-1px);
+        }
+
+        /* Main Container layout */
+        .main-content {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        /* Hero / Introduction Area */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* 100% Free Tool Badge */
+        .badge-free {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(72, 187, 120, 0.1);
+        }
+
+        .badge-free svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        h2.hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Tool Cards Section */
+        .section-header {
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+        }
+
+        .tool-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--primary-blue);
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            background-color: var(--stat-bg);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+        }
+
+        .card-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Centered Workspace Card Layout */
+        .app-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow-hover);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Live Counters Dashboard */
+        .stats-dashboard {
+            display: flex;
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            flex: 1;
+            background-color: var(--stat-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--stat-border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-value {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+        }
+
+        /* Textarea Container with Integrated Header */
+        .editor-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Textarea styling */
+        textarea {
+            width: 100%;
+            min-height: 280px;
+            padding: 1.25rem;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.2s ease;
+            line-height: 1.6;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px var(--focus-ring);
+        }
+
+        textarea::placeholder {
+            color: #a0aec0;
+        }
+
+        /* Tools / Buttons Layout */
+        .tools-section-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1rem;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--primary-blue);
+            color: var(--btn-text);
+            border: none;
+            padding: 0.85rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        button svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(49, 130, 206, 0.25);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Secondary actions (Copy, Download, Reverse) */
+        .btn-secondary {
+            background-color: var(--button-secondary);
+            color: var(--button-secondary-text);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--button-secondary-hover);
+            color: var(--text-main);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-clear {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background-color: var(--danger-hover);
+            box-shadow: 0 4px 10px rgba(229, 62, 62, 0.25);
+        }
+
+        /* Improved Footer */
+        .site-footer {
+            background-color: var(--footer-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem 2rem 2rem;
+            margin-top: 5rem;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .footer-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .footer-bottom {
+            max-width: 1000px;
+            margin: 2rem auto 0 auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .nav-menu {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .app-container {
+                padding: 1.5rem;
+            }
+            
+            .stats-dashboard {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            h2.hero-title {
+                font-size: 1.85rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Responsive Navigation Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <a href="#" class="logo-group">
+                <!-- SVG Logo -->
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                    <rect width="100" height="100" rx="24" fill="#3182ce"/>
+                    <path d="M30 30h40v12H56v28H44V42H30V30z" fill="white"/>
+                    <circle cx="70" cy="70" r="10" fill="#63b3ed"/>
+                </svg>
+                <span class="logo-text">TextTools</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#available-tools" class="nav-link">Tools</a>
+                <a href="#footer" class="nav-link">About</a>
+                <!-- Dark Mode Button Inside Header -->
+                <button id="btnTheme" class="btn-theme">Dark Mode 🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Introduction Area -->
+        <section class="hero-section">
+            <div class="badge-free">
+                <!-- Green Pill Checkmark Icon -->
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+                ✓ 100% Free Tool
+            </div>
+            <h2 class="hero-title">Powerful Free Online Text Utilities</h2>
+            <p class="subtitle">A suite of secure formatting and analysis utilities built entirely inside your browser for developers, editors, and students.</p>
+        </section>
+
+        <!-- Tool Cards Section -->
+        <section id="available-tools">
+            <div class="section-header">
+                <h3>Available Tools</h3>
+            </div>
+            <div class="cards-grid">
+                <!-- Card 1 -->
+                <div class="tool-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 6h-4v2h4v2h-4v2h4v2H9V7h6v2z"/></svg>
+                    </div>
+                    <div class="card-title">Word Counter</div>
+                    <div class="card-desc">Count words and characters dynamically as you type. Real-time accuracy.</div>
+                </div>
+                <!-- Card 2 -->
+                <div class="tool-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12.5 12h-1l-1-3h3l-1 3zm3.5 8.25l-1.64-4.88H9.64L8 20.25H5.87l5.12-14h2.02l5.12 14H16z"/></svg>
+                    </div>
+                    <div class="card-title">Case Converter</div>
+                    <div class="card-desc">Convert sentences directly to standard UPPERCASE or lowercase formats instantly.</div>
+                </div>
+                <!-- Card 3 -->
+                <div class="tool-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm1.01 16h-2v-2h2v2zm0-4h-2V7h2v7z"/></svg>
+                    </div>
+                    <div class="card-title">Space Cleaner</div>
+                    <div class="card-desc">Scan, normalize, and strip excessive spaces, preserving only clean single spacing.</div>
+                </div>
+                <!-- Card 4 -->
+                <div class="tool-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+                    </div>
+                    <div class="card-title">Text Converter</div>
+                    <div class="card-desc">Copy formatting instantly to your clipboard, reverse strings, or download structured text documents.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Workspace App Card -->
+        <section class="app-container">
+            <!-- Live Statistics -->
+            <div class="stats-dashboard">
+                <div class="stat-box">
+                    <div class="stat-value" id="wordCount">0</div>
+                    <div class="stat-label">Words</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="charCount">0</div>
+                    <div class="stat-label">Characters</div>
+                </div>
+            </div>
+
+            <!-- Input Area Wrapper -->
+            <div class="editor-wrapper">
+                <textarea id="textInput" placeholder="Type or paste your text here to begin analyzing..."></textarea>
+            </div>
+
+            <!-- Tool Actions -->
+            <div class="tools-section">
+                <h4 class="tools-section-title">Operations & Formatting</h4>
+                <div class="tools-grid">
+                    <!-- Copy Text Button (With Clipboard Icon) -->
+                    <button id="btnCopy" class="btn-secondary" title="Copy text to clipboard">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy Text
+                    </button>
+                    
+                    <!-- Download TXT Button (With Download Icon) -->
+                    <button id="btnDownload" class="btn-secondary" title="Download text as .txt file">
+                        <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+                        Download TXT
+                    </button>
+                    
+                    <!-- Reverse Text Button (With Shuffle/Reverse Icon) -->
+                    <button id="btnReverse" class="btn-secondary" title="Reverse all characters">
+                        <svg viewBox="0 0 24 24"><path d="M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3L5 6.99h3V14h2V6.99h3L9 3z"/></svg>
+                        Reverse Text
+                    </button>
+                    
+                    <!-- Case & Spacing Converters -->
+                    <button id="btnUpper" title="Convert to uppercase">
+                        <svg viewBox="0 0 24 24"><path d="M4 9h3v10h2V9h3V7H4v2zm12 5h-4v2h4v2h-4v2h4v2h-6V7h6v2z"/></svg>
+                        UPPERCASE
+                    </button>
+                    <button id="btnLower" title="Convert to lowercase">
+                        <svg viewBox="0 0 24 24"><path d="M11 9H8V6H6v3H3v2h3v3h2v-3h3V9zm10 5.5c0-.83-.67-1.5-1.5-1.5H16v6h3.5c.83 0 1.5-.67 1.5-1.5v-3z"/></svg>
+                        lowercase
+                    </button>
+                    <button id="btnSpaces" title="Remove multiple spaces">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        Remove Spaces
+                    </button>
+                    <button id="btnClear" class="btn-clear" title="Clear all text">
+                        <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        Clear Text
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Professional Grid Footer -->
+    <footer id="footer" class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">
+                    <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" style="width: 32px; height: 32px;">
+                        <rect width="100" height="100" rx="24" fill="#3182ce"/>
+                        <path d="M30 30h40v12H56v28H44V42H30V30z" fill="white"/>
+                    </svg>
+                    <span>TextTools</span>
+                </a>
+                <p class="footer-desc">Free online text processing and diagnostic tools. Formatting, transforming and counting strings built completely secure and private on client-side.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tool Suite</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Word Counter</a></li>
+                    <li><a href="#">Case Transformer</a></li>
+                    <li><a href="#">Formatting Helper</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Utilities</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Text Tools. All rights reserved. Your data stays 100% on your device.</p>
+        </div>
+    </footer>
+
+    <script>
+        /* === JAVASCRIPT LOGIC === */
+        
+        // 1. Select DOM Elements
+        const textInput = document.getElementById('textInput');
+        const wordCountDisplay = document.getElementById('wordCount');
+        const charCountDisplay = document.getElementById('charCount');
+        
+        const btnCopy = document.getElementById('btnCopy');
+        const btnDownload = document.getElementById('btnDownload');
+        const btnReverse = document.getElementById('btnReverse');
+        const btnUpper = document.getElementById('btnUpper');
+        const btnLower = document.getElementById('btnLower');
+        const btnSpaces = document.getElementById('btnSpaces');
+        const btnClear = document.getElementById('btnClear');
+        const btnTheme = document.getElementById('btnTheme');
+
+        // --- NEW FEATURE 4: Dark Mode Logic ---
+        // Check local storage to see if user previously enabled dark mode
+        const isDarkMode = localStorage.getItem('darkMode') === 'true';
+        
+        if (isDarkMode) {
+            document.body.classList.add('dark-theme');
+            btnTheme.innerHTML = 'Light Mode ☀️';
+        }
+
+        btnTheme.addEventListener('click', () => {
+            // Toggle the class on the body
+            document.body.classList.toggle('dark-theme');
+            
+            // Check if dark theme is currently active
+            const darkActive = document.body.classList.contains('dark-theme');
+            
+            // Save preference to local storage
+            localStorage.setItem('darkMode', darkActive);
+            
+            // Update button text
+            btnTheme.innerHTML = darkActive ? 'Light Mode ☀️' : 'Dark Mode 🌙';
+        });
+
+        // 2. Core Function: Update Counters
+        function updateCounters() {
+            const text = textInput.value;
+            
+            // Character count: total length of the string
+            charCountDisplay.textContent = text.length;
+
+            // Word count logic
+            if (text.trim() === '') {
+                wordCountDisplay.textContent = '0';
+            } else {
+                const wordsArray = text.trim().split(/\s+/);
+                wordCountDisplay.textContent = wordsArray.length;
+            }
+        }
+
+        // 3. Event Listeners
+
+        // Trigger counter update every time the user types or pastes
+        textInput.addEventListener('input', updateCounters);
+
+        // --- NEW FEATURE 1: Copy Text ---
+        btnCopy.addEventListener('click', () => {
+            // Select the text inside the textarea
+            textInput.select();
+            
+            // Execute the copy command
+            document.execCommand('copy');
+            
+            // Deselect the text so it doesn't stay highlighted
+            window.getSelection().removeAllRanges();
+
+            // Provide visual UI feedback (success message)
+            const originalText = btnCopy.innerHTML;
+            btnCopy.textContent = '✓ Text Copied!';
+            btnCopy.style.backgroundColor = '#48bb78'; // A nice green success color
+            btnCopy.style.color = '#ffffff';
+            
+            // Revert back to normal after 2 seconds
+            setTimeout(() => {
+                btnCopy.innerHTML = originalText;
+                btnCopy.style.backgroundColor = ''; // Clear inline style to revert to CSS
+                btnCopy.style.color = '';
+            }, 2000);
+        });
+
+        // --- NEW FEATURE 2: Download TXT ---
+        btnDownload.addEventListener('click', () => {
+            // Create a Blob with the textarea content
+            const blob = new Blob([textInput.value], { type: 'text/plain' });
+            // Create an invisible anchor tag to trigger download
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            
+            link.href = url;
+            link.download = 'text-tools.txt';
+            link.click();
+            
+            // Cleanup the URL object
+            URL.revokeObjectURL(url);
+        });
+
+        // --- NEW FEATURE 3: Reverse Text ---
+        btnReverse.addEventListener('click', () => {
+            // Split into array of chars, reverse the array, and join back into a string
+            textInput.value = textInput.value.split('').reverse().join('');
+            updateCounters(); 
+        });
+
+        // --- Existing Features ---
+
+        // Uppercase Converter
+        btnUpper.addEventListener('click', () => {
+            textInput.value = textInput.value.toUpperCase();
+            updateCounters();
+        });
+
+        // Lowercase Converter
+        btnLower.addEventListener('click', () => {
+            textInput.value = textInput.value.toLowerCase();
+            updateCounters();
+        });
+
+        // Remove Extra Spaces
+        btnSpaces.addEventListener('click', () => {
+            // Replace 2 or more whitespace characters with a single space, then trim edges
+            textInput.value = textInput.value.replace(/\s{2,}/g, ' ').trim();
+            updateCounters(); 
+        });
+
+        // Clear Text
+        btnClear.addEventListener('click', () => {
+            textInput.value = '';
+            updateCounters(); 
+            textInput.focus(); 
+        });
+
+        // Initialize counters on page load
+        updateCounters();
+    </script>
+</body>
+</html>
